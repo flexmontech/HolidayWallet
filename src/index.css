@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --hw-ivory: #F5E9DC;
+    --hw-pearl: #FAF9F6;
+    --hw-champagne: #E9D6B9;
+    --hw-gold: #D6AD62;
+    --hw-gold-deep: #9A722A;
+    --hw-powder-blue: #BFD3E2;
+    --hw-blush: #E8C2C4;
+    --hw-lilac: #D9C8DE;
+    --hw-ink: #2B241D;
+    --hw-ink-muted: #5C5044;
+    --hw-ink-soft: #7A6C5E;
+  }
+
+  body {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--hw-pearl);
+    color: var(--hw-ink);
+  }
+
+  h1, h2, .font-display {
+    font-family: "Cormorant Garamond", Georgia, serif;
+  }
+
+  .font-mono-num {
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Luxury metallic champagne-gold gradient surfaces */
+.gold-metallic-surface {
+  background: linear-gradient(
+    135deg,
+    #F3E6CE 0%,
+    #D6AD62 28%,
+    #FBF2E1 50%,
+    #C49645 76%,
+    #E9D6B9 100%
+  );
+}
+
+.gold-metallic-btn {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    #DFBA74 0%,
+    #C99A49 48%,
+    #DFBA74 100%
+  );
+  color: #2B241D;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 240, 0.7),
+    0 2px 8px rgba(154, 114, 42, 0.18);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gold-metallic-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 251, 240, 0.55) 48%,
+    rgba(255, 255, 255, 0.75) 50%,
+    rgba(255, 251, 240, 0.55) 52%,
+    transparent 80%
+  );
+  transform: translateX(-130%);
+  animation: hw-shimmer-sweep 5.5s cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
+  pointer-events: none;
+}
+
+.gold-metallic-btn:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 240, 0.85),
+    0 6px 16px rgba(154, 114, 42, 0.24);
+}
+
+/* Horizontal travelling shimmer across hero & progress tracks */
+.gold-hero-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.gold-hero-shimmer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 42%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(233, 214, 185, 0.14) 30%,
+    rgba(214, 173, 98, 0.22) 50%,
+    rgba(255, 250, 238, 0.4) 55%,
+    rgba(214, 173, 98, 0.18) 65%,
+    transparent 100%
+  );
+  transform: translateX(-120%);
+  animation: hw-hero-sweep 7.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.gold-progress-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.gold-progress-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 250, 240, 0.55) 50%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  animation: hw-shimmer-sweep 4.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.gold-glint {
+  animation: hw-glint-pulse 3.6s ease-in-out infinite;
+}
+
+.gold-glint-delayed {
+  animation: hw-glint-pulse 4.4s ease-in-out 1.4s infinite;
+}
+
+@keyframes hw-shimmer-sweep {
+  0% {
+    transform: translateX(-130%);
+  }
+  45%, 100% {
+    transform: translateX(180%);
+  }
+}
+
+@keyframes hw-hero-sweep {
+  0% {
+    transform: translateX(-120%);
+  }
+  65%, 100% {
+    transform: translateX(300%);
+  }
+}
+
+@keyframes hw-glint-pulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.88) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12) rotate(12deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gold-metallic-btn::after,
+  .gold-hero-shimmer::before,
+  .gold-progress-shimmer::after,
+  .gold-glint,
+  .gold-glint-delayed {
+    animation: none !important;
+  }
+}
