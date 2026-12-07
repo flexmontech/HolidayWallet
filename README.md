@@ -1,3 +1,8 @@
+@Flexmon Intellectual Property © FLEXMON LLC. **www.info@flexmon.tech.**  
+All rights reserved. Intellectual proprietary work, do not copy without prior written permission or signed contract.
+
+---
+
 # HolidayWallet
 
 **A simple holiday budgeting and gift-planning web app MVP.**
@@ -61,6 +66,3 @@ HolidayWallet is a **Web App MVP**. This repository documents the current MVP sc
 - **Developer:** FLEXMON LLC
 - **Tagline:** Celebrate More. Stress Less.
 
-## Intellectual property
-
-@Flexmon Intellectual Property © FLEXMON LLC. All rights reserved. Proprietary work. Do not copy without prior written permission or signed contract.
