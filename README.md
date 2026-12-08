@@ -36,24 +36,9 @@ npm install
 npm run dev
 ```
 
-Open the local address printed by Vite (the development script uses port 3000).
-
-To create a build:
-
-```bash
-npm run build
-```
-
-To preview the build locally:
-
-```bash
-npm run preview
-```
-
 ## Data and privacy
 
-The current MVP saves wallet information in the browser's local storage on the device and browser being used. It does not provide account based cloud synchronisation. Clearing browser storage or using a different browser/device may mean the saved information is not available. Use the app's clear data setting carefully.
-Do not enter sensitive financial account credentials or payment-card information.
+The current MVP saves wallet information in the browser's local storage on the device and browser being used. It does not provide account based cloud synchronisation. Clearing browser storage or using a different browser/device may mean the saved information is not available. Use the app's clear data setting carefully. Do not enter sensitive financial account credentials or payment-card information.
 
 ## Project status
 
